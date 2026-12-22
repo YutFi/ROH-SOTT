@@ -227,8 +227,7 @@ dialog::backdrop{background:rgba(5,3,3,.8)}
 .gallery-controls{position:absolute;inset:50% 12px auto;z-index:2;display:flex;align-items:center;justify-content:space-between;transform:translateY(-50%)}
 .gallery-controls button{width:48px;height:48px;border:0;background:rgba(11,9,9,.3);color:var(--ink);font:300 24px/1 Jost,sans-serif;cursor:pointer;opacity:.8}
 .gallery-controls button:hover{background:rgba(11,9,9,.42);opacity:1}
-.gallery-count{position:absolute;bottom:12px;left:50%;z-index:2;transform:translateX(-50%);padding:7px 10px;background:rgba(11,9,9,.4);color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
-.gallery-dots{position:absolute;z-index:2;top:12px;left:12px;display:flex;gap:6px}
+.gallery-dots{position:absolute;z-index:2;bottom:12px;left:50%;display:flex;gap:6px;transform:translateX(-50%)}
 .gallery-dots button{width:10px;height:10px;padding:0;border:1px solid var(--ink);border-radius:50%;background:rgba(11,9,9,.55);cursor:pointer}
 .gallery-dots button[aria-current=true]{background:var(--ink)}
 .sheet .body{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:14px}
@@ -485,7 +484,7 @@ html{scrollbar-width:thin;scrollbar-color:#7d1424 #0b0909}
 
 <section class="cat pad" id="catalog"><div class="wrap">
   <div class="chead rv">
-    <div><h2 class="disp">Catalogue</h2><p class="small" style="margin:8px 0 0">Buy a full set, or each piece on its own. Prices in ringgit.</p></div>
+    <div><h2 class="disp">Catalogue</h2><p class="small" style="margin:8px 0 0">Buy a full set, or each piece on its own. Prices in Malaysian Ringgit.</p></div>
     <div class="filters" id="filters" role="group" aria-label="Filter the catalog"></div>
   </div>
   <div class="grid" id="grid"></div>
@@ -537,7 +536,7 @@ html{scrollbar-width:thin;scrollbar-color:#7d1424 #0b0909}
   <span class="small">Kuala Lumpur, Malaysia</span>
 </div></footer>
 
-<div class="bar" id="bar"><span><span class="disp it" style="font-size:20px">Harum Sundal Malam</span><br><span class="small">Sets from RM 1,252</span></span><a class="btn form" href="#" target="_blank" rel="noopener">Preorder</a></div>
+<div class="bar" id="bar"><span><span class="disp it" style="font-size:20px">Harum Sundal Malam</span><br><span class="small">Sets from 1,252 MYR</span></span><a class="btn form" href="#" target="_blank" rel="noopener">Preorder</a></div>
 
 <dialog id="dlg" aria-label="Piece details"><button class="close" id="close" aria-label="Close">×</button><div class="sheet" id="sheet"></div></dialog>
 
@@ -546,13 +545,13 @@ html{scrollbar-width:thin;scrollbar-color:#7d1424 #0b0909}
 const sfx={on:false,ac:null,bell(){}};
 const FORM="https://docs.google.com/forms/d/e/1FAIpQLSdwS4YhGAOrvQn2KEmW1spx2T0I_Yr-LeFVfNNy8V_Bpx66lQ/viewform";
 const COL={Red:'#8e1222',Purple:'#4b2058',Black:'#0a0808'};
-const rm=n=>'RM '+(n%1?n.toFixed(2):n.toLocaleString('en-MY')),dep=n=>rm(n/2);
+const myr=n=>(n%1?n.toFixed(2):n.toLocaleString('en-MY'))+' MYR',dep=n=>myr(n/2);
 const dot=c=>`<span class="dot" style="background:${COL[c]}"></span>`;
 const sets=[
  {id:'embun',name:'Embun',col:'Purple',p:1252,poem:['Aku terpuruk tak berteman,','Hadirku bersama syahdu haruman,'],d:'A black lace kebaya with violet bell sleeves, a black laced corset and a pareo in purple batik florals.',parts:[['Kebaya top',219],['Corset',832],['Pareo skirt',277]]},
  {id:'gelita',name:'Gelita',col:'Black',p:1252,poem:['Sejuk kering ditemani gelap gelita,','Menanti saatnya,'],d:'Black on black. Sheer lace sleeves, a black laced corset and a pareo in grey and black batik.',parts:[['Kebaya top',219],['Corset',832],['Pareo skirt',277]]},
  {id:'juwita',name:'Juwita',col:'Red',p:1512,ltd:1,poem:['Aku hanya si dia yang mencari keadilan,','Si dia yang rohnya bergentayangan,'],d:'The limited edition. A red laced corset over an ivory lace kebaya with bell sleeves, and a pareo in deep red batik.',parts:[['Kebaya top',442],['Corset',870],['Pareo skirt',277]]}];
-document.getElementById('setList').innerHTML=sets.map((s,i)=>`<article class="set" id="ch-${s.id}" data-mood="${s.col.toLowerCase()}"><div class="mist"><img src="images/set-${s.id}.jpg" alt="${s.name} set on the runway, ${s.col.toLowerCase()}" loading="lazy"></div><div class="rv"><span class="no">Set ${['one','two','three'][i]}${s.ltd?' · <span class="flag">Limited edition</span>':''}</span><h3 class="disp">${s.name}</h3><span class="col">${dot(s.col)}${s.col}</span><div class="poem">${s.poem.map((l,k)=>`<p style="--k:${k}">${l}</p>`).join('')}<small>Poem by doranisafluff</small></div><div class="parts"><div><span>Full set</span><b>${rm(s.p)}</b></div>${s.parts.map(([n,v])=>`<div><span>${n}</span><b>${rm(v)}</b></div>`).join('')}</div><p class="depline">50% deposit to confirm the set: <b>${dep(s.p)}</b></p><p>${s.d}</p><a class="btn line form" href="#" target="_blank" rel="noopener">Preorder ${s.name}</a></div></article>`).join('');
+document.getElementById('setList').innerHTML=sets.map((s,i)=>`<article class="set" id="ch-${s.id}" data-mood="${s.col.toLowerCase()}"><div class="mist"><img src="images/set-${s.id}.jpg" alt="${s.name} set on the runway, ${s.col.toLowerCase()}" loading="lazy"></div><div class="rv"><span class="no">Set ${['one','two','three'][i]}${s.ltd?' · <span class="flag">Limited edition</span>':''}</span><h3 class="disp">${s.name}</h3><span class="col">${dot(s.col)}${s.col}</span><div class="poem">${s.poem.map((l,k)=>`<p style="--k:${k}">${l}</p>`).join('')}<small>Poem by doranisafluff</small></div><div class="parts"><div><span>Full set</span><b>${myr(s.p)}</b></div>${s.parts.map(([n,v])=>`<div><span>${n}</span><b>${myr(v)}</b></div>`).join('')}</div><p class="depline">50% deposit to confirm the set: <b>${dep(s.p)}</b></p><p>${s.d}</p><a class="btn line form" href="#" target="_blank" rel="noopener">Preorder ${s.name}</a></div></article>`).join('');
 const placeholderPhotos=src=>Array(6).fill(src);
 const embunSetPhotos=['images/Embun Set 1.jpeg','images/Embun Set 2.jpeg','images/Embun Set 3.jpg','images/Embun Set 4.jpg','images/Embun Set 5.jpg','images/Embun Set 6.jpg','images/Embun Set 7.jpg','images/Embun Set 8.jpg','images/Embun Set 9.jpg','images/Embun Set 10.jpeg','images/Embun Set 11.jpeg','images/Embun Set 12.jpeg'];
 const gelitaSetPhotos=['images/Gelita Set 1.jpg','images/Gelita Set 2.jpg','images/Gelita Set 3.jpg','images/Gelita Set 4.jpg','images/Gelita Set 5.jpg','images/Gelita Set 6.jpg','images/Gelita Set 7.jpg','images/Gelita Set 8.jpg','images/Gelita Set 9.jpeg','images/Gelita Set 10.jpeg','images/Gelita Set 11.jpeg'];
@@ -576,18 +575,18 @@ function render(){
   fEl.innerHTML=types.map(t=>`<button aria-pressed="${t===cur}">${t}</button>`).join('');
   fEl.querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{cur=types[i];render()});
   const list=items.filter(i=>cur==='All'||i.type===cur);
-  grid.innerHTML=list.map((it,k)=>`<button class="item" style="animation-delay:${k*60}ms" data-id="${it.id}"><div class="ph">${pics(it)}${it.ltd?'<span class="flag">Limited</span>':''}</div><span class="row"><span class="nm">${it.name}</span><span class="pr">${rm(it.p)}</span></span>${cdots(it)}</button>`).join('');
+  grid.innerHTML=list.map((it,k)=>`<button class="item" style="animation-delay:${k*60}ms" data-id="${it.id}"><div class="ph">${pics(it)}${it.ltd?'<span class="flag">Limited</span>':''}</div><span class="row"><span class="nm">${it.name}</span><span class="pr">${myr(it.p)}</span></span>${cdots(it)}</button>`).join('');
   grid.querySelectorAll('.item').forEach(b=>b.onclick=()=>show(items.find(i=>i.id===b.dataset.id)));
 }
 const dlg=document.getElementById('dlg'),sheet=document.getElementById('sheet');
 function show(it){sfx.bell(220,.08);
   const gallery=photos(it);
-  sheet.innerHTML=`<div class="ph product-gallery" role="group" aria-label="Product photos"><div class="gallery-track">${gallery.map((src,i)=>`<img src="${src}" alt="${it.name}, ${it.col.join(', ')}${gallery.length>1?`, photo ${i+1} of ${gallery.length}`:''}" loading="${i?'lazy':'eager'}">`).join('')}</div>${gallery.length>1?`<div class="gallery-dots" aria-label="Choose a product photo">${gallery.map((_,i)=>`<button type="button" aria-label="Show photo ${i+1}" aria-current="${i===0}"></button>`).join('')}</div><div class="gallery-controls"><button type="button" class="gallery-prev" aria-label="Previous photo">‹</button><button type="button" class="gallery-next" aria-label="Next photo">›</button></div><span class="gallery-count" aria-live="polite">1 / ${gallery.length}</span>`:''}</div><div class="body"><span class="small">${it.type==='Sets'?'Full set':it.type}${it.ltd?' · Limited edition':''}</span><h3 class="disp">${it.name}</h3>${cdots(it)}<span class="pr">${rm(it.p)}</span><span class="small" style="margin-top:-8px">50% deposit: ${dep(it.p)}</span><p style="margin:0;color:var(--soft)">${it.d}</p><p class="small" style="margin:0">Choose this piece and your size in the preorder form. See the <a class="link" href="#size" data-close>size finder</a>.</p><a class="btn" style="margin-top:8px" href="${FORM}" target="_blank" rel="noopener">Preorder this piece</a></div>`;
+  sheet.innerHTML=`<div class="ph product-gallery" role="group" aria-label="Product photos"><div class="gallery-track">${gallery.map((src,i)=>`<img src="${src}" alt="${it.name}, ${it.col.join(', ')}${gallery.length>1?`, photo ${i+1} of ${gallery.length}`:''}" loading="${i?'lazy':'eager'}">`).join('')}</div>${gallery.length>1?`<div class="gallery-controls"><button type="button" class="gallery-prev" aria-label="Previous photo">‹</button><button type="button" class="gallery-next" aria-label="Next photo">›</button></div><div class="gallery-dots" aria-label="Choose a product photo">${gallery.map((_,i)=>`<button type="button" aria-label="Show photo ${i+1}" aria-current="${i===0}"></button>`).join('')}</div>`:''}</div><div class="body"><span class="small">${it.type==='Sets'?'Full set':it.type}${it.ltd?' · Limited edition':''}</span><h3 class="disp">${it.name}</h3>${cdots(it)}<span class="pr">${myr(it.p)}</span><span class="small" style="margin-top:-8px">50% deposit: ${dep(it.p)}</span><p style="margin:0;color:var(--soft)">${it.d}</p><p class="small" style="margin:0">Choose this piece and your size in the preorder form. See the <a class="link" href="#size" data-close>size finder</a>.</p><a class="btn" style="margin-top:8px" href="${FORM}" target="_blank" rel="noopener">Preorder this piece</a></div>`;
   sheet.querySelector('[data-close]').onclick=()=>dlg.close();
   if(gallery.length>1){
-    const track=sheet.querySelector('.gallery-track'),count=sheet.querySelector('.gallery-count'),dots=[...sheet.querySelectorAll('.gallery-dots button')];
+    const track=sheet.querySelector('.gallery-track'),dots=[...sheet.querySelectorAll('.gallery-dots button')];
     let index=0,startX=null;
-    const goTo=n=>{index=(n+gallery.length)%gallery.length;track.style.transform=`translateX(-${index*100}%)`;count.textContent=`${index+1} / ${gallery.length}`;dots.forEach((dot,i)=>dot.setAttribute('aria-current',String(i===index)))};
+    const goTo=n=>{index=(n+gallery.length)%gallery.length;track.style.transform=`translateX(-${index*100}%)`;dots.forEach((dot,i)=>dot.setAttribute('aria-current',String(i===index)))};
     sheet.querySelector('.gallery-prev').onclick=()=>goTo(index-1);
     sheet.querySelector('.gallery-next').onclick=()=>goTo(index+1);
     dots.forEach((dot,i)=>dot.onclick=()=>goTo(i));
