@@ -103,11 +103,11 @@ header.top.solid{background:rgba(11,9,9,.9);backdrop-filter:blur(10px);-webkit-b
 .about .wrap{max-width:1180px}
 .about .tag{margin:0 0 18px;font:300 13px Jost,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
 .about h2{font-size:clamp(40px,6.6vw,96px);line-height:.95;margin-bottom:clamp(36px,5.5vw,80px)}
-.about .tx{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,28px);row-gap:clamp(30px,4.4vw,62px)}
+.about-body{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about-image{aspect-ratio:4/5;overflow:hidden;background:transparent;margin:0}
+.about-image img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.about .tx{display:grid;grid-template-columns:minmax(0,1fr);row-gap:clamp(30px,4.4vw,62px)}
 .about .tx p{margin:0;font:400 clamp(19px,1.95vw,26px)/1.55 "Cormorant Garamond",Didot,serif;color:var(--soft);padding-bottom:.35em}
-.about .tx p:nth-child(1){grid-column:1/9}
-.about .tx p:nth-child(2){grid-column:5/13}
-.about .tx p:nth-child(3){grid-column:2/10}
 .bl{--d:1.2s;font-style:italic;color:#b8333e;text-shadow:0 0 0 rgba(255,60,72,0),0 0 0 rgba(255,60,72,0),0 0 0 rgba(255,80,92,0)}
 .rv.in .bl{animation:ember 12s linear var(--d) infinite backwards}
 .about.off .bl{animation-play-state:paused}
@@ -131,10 +131,7 @@ header.top.solid{background:rgba(11,9,9,.9);backdrop-filter:blur(10px);-webkit-b
 }
 @media(prefers-reduced-motion:reduce){.rv.in .bl{animation:embercalm 16s ease-in-out var(--d) infinite backwards}}
 @media(max-width:900px){
-.about .tx{grid-template-columns:minmax(0,1fr)}
-.about .tx p:nth-child(n){grid-column:1}
-.about .tx p:nth-child(2){padding-left:clamp(0px,6vw,40px)}
-.about .tx p:nth-child(3){padding-left:clamp(0px,3vw,20px)}
+.about-body{grid-template-columns:minmax(0,1fr)}
 }
 /* sets */
 .sets{padding-bottom:clamp(40px,6vw,80px)}
@@ -220,6 +217,16 @@ dialog::backdrop{background:rgba(5,3,3,.8)}
 .sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .sheet .ph{aspect-ratio:3/4;position:relative;background:#151112}
 .sheet .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.product-gallery{overflow:hidden;touch-action:pan-y}
+.gallery-track{display:flex;width:100%;height:100%;transition:transform .4s cubic-bezier(.2,.7,.2,1);will-change:transform}
+.sheet .ph .gallery-track img{position:relative;inset:auto;flex:0 0 100%;width:100%;height:100%;object-fit:cover}
+.gallery-controls{position:absolute;inset:50% 12px auto;z-index:2;display:flex;align-items:center;justify-content:space-between;transform:translateY(-50%)}
+.gallery-controls button{width:48px;height:48px;border:0;background:rgba(11,9,9,.3);color:var(--ink);font:300 24px/1 Jost,sans-serif;cursor:pointer;opacity:.8}
+.gallery-controls button:hover{background:rgba(11,9,9,.42);opacity:1}
+.gallery-count{position:absolute;bottom:12px;left:50%;z-index:2;transform:translateX(-50%);padding:7px 10px;background:rgba(11,9,9,.4);color:var(--ink);font-size:14px;font-variant-numeric:tabular-nums}
+.gallery-dots{position:absolute;z-index:2;top:12px;left:12px;display:flex;gap:6px}
+.gallery-dots button{width:10px;height:10px;padding:0;border:1px solid var(--ink);border-radius:50%;background:rgba(11,9,9,.55);cursor:pointer}
+.gallery-dots button[aria-current=true]{background:var(--ink)}
 .sheet .body{padding:clamp(24px,4vw,48px);display:flex;flex-direction:column;gap:14px}
 .sheet h3{font-size:clamp(34px,3.6vw,46px)}
 .sheet .pr{font:400 28px "Cormorant Garamond",serif}
@@ -380,6 +387,7 @@ html{scrollbar-width:thin;scrollbar-color:#7d1424 #0b0909}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   body::after{animation:none}
+  .gallery-track{transition:none}
   .rv{transform:none}.inc .w{transform:none;filter:none}
   .mist img{transform:none!important;filter:none!important}
   .set .mist img,.slides img:first-child{animation:none}
@@ -400,14 +408,14 @@ html{scrollbar-width:thin;scrollbar-color:#7d1424 #0b0909}
 
 <header class="top pad" id="hdr">
   <button class="menubtn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><i></i></button>
-  <nav class="nav"><a href="#films">Montage</a><a href="#sets">Sets</a><a href="#catalog">Catalog</a><a href="#size">Size finder</a><a href="#follow">Follow us</a></nav>
+  <nav class="nav"><a href="#films">Montage</a><a href="#sets">Sets</a><a href="#catalog">Catalogue</a><a href="#size">Size finder</a><a href="#follow">Follow us</a></nav>
   <a class="logo" href="#top" aria-label="ROH;SOTT home"><img src="images/logo.png" alt="ROH;SOTT"></a>
   <div class="right"></div>
 </header>
 
 <div class="menu" id="menu" aria-hidden="true">
   <button class="mx" id="menuX" aria-label="Close menu">×</button>
-  <a class="m" style="--i:0" href="#films">Montage</a><a class="m" style="--i:1" href="#sets">The sets</a><a class="m" style="--i:2" href="#catalog">Catalog</a><a class="m" style="--i:3" href="#size">Size finder</a><a class="m" style="--i:4" href="#follow">Follow us</a><a class="m appointment" style="--i:5" href="https://tr.ee/WOueOXlAtZ" target="_blank" rel="noopener noreferrer">Book appointment</a>
+  <a class="m" style="--i:0" href="#films">Montage</a><a class="m" style="--i:1" href="#sets">The sets</a><a class="m" style="--i:2" href="#catalog">Catalogue</a><a class="m" style="--i:3" href="#size">Size finder</a><a class="m" style="--i:4" href="#follow">Follow us</a><a class="m appointment" style="--i:5" href="https://tr.ee/WOueOXlAtZ" target="_blank" rel="noopener noreferrer">Book appointment</a>
   <small>ROH;SOTT · Kuala Lumpur</small>
 </div>
 
@@ -439,10 +447,13 @@ html{scrollbar-width:thin;scrollbar-color:#7d1424 #0b0909}
 <section class="about pad" id="about"><div class="wrap">
   <p class="tag rv">Gotik Nusantara</p>
   <h2 class="disp inc">About <span class="it">Harum Sundal Malam</span></h2>
-  <div class="tx">
-    <p class="rv">Pontianak Harum Sundal Malam’s tragic origins center on spirits tied to pregnancy, stillbirth, or death in childbirth, as well as <em class="bl" style="--d:1.2s">women wronged or murdered by men.</em></p>
-    <p class="rv">In this collection, ROH;SOTT encapsulates the <em class="bl" style="--d:1.6s">violence in femininity</em> through the gothic fashion lense of Gotik Nusantara folklore. This collection speaks up about <em class="bl" style="--d:2.4s">taking power</em> from a <em class="bl" style="--d:3.2s">victim</em> of <em class="bl" style="--d:4s">patriarchal violence and maternal trauma</em> into an autonomous force that refuses silence and erasure.</p>
-    <p class="rv"><em class="bl" style="--d:1.4s">Juwita</em>, like many other <em class="bl" style="--d:2.2s">victims</em> of the <em class="bl" style="--d:3s">patriarchal violence</em>, seeks justice and <em class="bl" style="--d:3.8s">demands</em> for <em class="bl" style="--d:4.6s">accountability</em> in a world where legal and social <em class="bl" style="--d:5.4s">systems failed to protect her</em>.</p>
+  <div class="about-body">
+    <figure class="about-image rv"><img src="images/about.png" alt="Juwita in a red corset and ivory lace kebaya" loading="lazy"></figure>
+    <div class="tx">
+      <p class="rv">Pontianak Harum Sundal Malam’s tragic origins center on spirits tied to pregnancy, stillbirth, or death in childbirth, as well as <em class="bl" style="--d:1.2s">women wronged or murdered by men.</em></p>
+      <p class="rv">In this collection, ROH;SOTT encapsulates the <em class="bl" style="--d:1.6s">violence in femininity</em> through the gothic fashion lense of Gotik Nusantara folklore. This collection speaks up about <em class="bl" style="--d:2.4s">taking power</em> from a <em class="bl" style="--d:3.2s">victim</em> of <em class="bl" style="--d:4s">patriarchal violence and maternal trauma</em> into an autonomous force that refuses silence and erasure.</p>
+      <p class="rv"><em class="bl" style="--d:1.4s">Juwita</em>, like many other <em class="bl" style="--d:2.2s">victims</em> of the <em class="bl" style="--d:3s">patriarchal violence</em>, seeks justice and <em class="bl" style="--d:3.8s">demands</em> for <em class="bl" style="--d:4.6s">accountability</em> in a world where legal and social <em class="bl" style="--d:5.4s">systems failed to protect her</em>.</p>
+    </div>
   </div>
 </div></section>
 
@@ -450,7 +461,7 @@ html{scrollbar-width:thin;scrollbar-color:#7d1424 #0b0909}
   <div class="shead rv"><h2 class="disp inc">Montage</h2><span class="small">Tap to play. Sound is on.</span></div>
   <div class="fgrid">
     <figure class="film rv"><div class="fr"><video controls playsinline preload="none" poster="video/poster.jpg" aria-label="Harum Sundal Malam interlude"><source src="video/interlude.mp4?v=20261211" type="video/mp4"></video></div><figcaption><span class="disp it" style="font-size:26px">INTERLUDE</span></figcaption></figure>
-    <figure class="film rv"><div class="fr"><video controls playsinline preload="none" poster="video/poster-act-2.jpg" aria-label="Harum Sundal Malam film with poem by doranisafluff"><source src="video/hsm-act-2.mp4" type="video/mp4"></video></div><figcaption><span class="disp it" style="font-size:26px">ACT I & II</span><span class="small">Written and directed by ROH;SOTT. Poem by doranisafluff.</span></figcaption></figure>
+    <figure class="film rv"><div class="fr"><video controls playsinline preload="none" poster="video/poster-act-2.jpg" aria-label="Harum Sundal Malam film with poem by doranisafluff"><source src="video/hsm-act-2.mp4" type="video/mp4"></video></div><figcaption><span class="disp it" style="font-size:26px">ACT I &amp; II</span><span class="small">Written and directed by ROH;SOTT. Poem by doranisafluff.</span></figcaption></figure>
     <figure class="film rv"><div class="fr"><video controls playsinline preload="none" poster="video/poster-act-3.jpg" aria-label="Harum Sundal Malam film, one week left"><source src="video/hsm-act-3.mp4" type="video/mp4"></video></div><figcaption><span class="disp it" style="font-size:26px">ACT III</span><span class="small">One week left.</span></figcaption></figure>
   </div>
 </div></section>
@@ -470,7 +481,7 @@ html{scrollbar-width:thin;scrollbar-color:#7d1424 #0b0909}
 
 <section class="cat pad" id="catalog"><div class="wrap">
   <div class="chead rv">
-    <div><h2 class="disp">Catalog</h2><p class="small" style="margin:8px 0 0">Buy a full set, or each piece on its own. Prices in ringgit.</p></div>
+    <div><h2 class="disp">Catalogue</h2><p class="small" style="margin:8px 0 0">Buy a full set, or each piece on its own. Prices in ringgit.</p></div>
     <div class="filters" id="filters" role="group" aria-label="Filter the catalog"></div>
   </div>
   <div class="grid" id="grid"></div>
@@ -538,17 +549,22 @@ const sets=[
  {id:'gelita',name:'Gelita',col:'Black',p:1252,poem:['Sejuk kering ditemani gelap gelita,','Menanti saatnya,'],d:'Black on black. Sheer lace sleeves, a black laced corset and a pareo in grey and black batik.',parts:[['Kebaya top',219],['Corset',832],['Pareo skirt',277]]},
  {id:'juwita',name:'Juwita',col:'Red',p:1512,ltd:1,poem:['Aku hanya si dia yang mencari keadilan,','Si dia yang rohnya bergentayangan,'],d:'The limited edition. A red laced corset over an ivory lace kebaya with bell sleeves, and a pareo in deep red batik.',parts:[['Kebaya top',442],['Corset',870],['Pareo skirt',277]]}];
 document.getElementById('setList').innerHTML=sets.map((s,i)=>`<article class="set" id="ch-${s.id}" data-mood="${s.col.toLowerCase()}"><div class="mist"><img src="images/set-${s.id}.jpg" alt="${s.name} set on the runway, ${s.col.toLowerCase()}" loading="lazy"></div><div class="rv"><span class="no">Set ${['one','two','three'][i]}${s.ltd?' · <span class="flag">Limited edition</span>':''}</span><h3 class="disp">${s.name}</h3><span class="col">${dot(s.col)}${s.col}</span><div class="poem">${s.poem.map((l,k)=>`<p style="--k:${k}">${l}</p>`).join('')}<small>Poem by doranisafluff</small></div><div class="parts"><div><span>Full set</span><b>${rm(s.p)}</b></div>${s.parts.map(([n,v])=>`<div><span>${n}</span><b>${rm(v)}</b></div>`).join('')}</div><p class="depline">50% deposit to confirm the set: <b>${dep(s.p)}</b></p><p>${s.d}</p><a class="btn line form" href="#" target="_blank" rel="noopener">Preorder ${s.name}</a></div></article>`).join('');
+const placeholderPhotos=src=>Array(6).fill(src);
+const embunSetPhotos=['images/Embun Set 1.jpeg','images/Embun Set 2.jpeg','images/Embun Set 3.jpg','images/Embun Set 4.jpg','images/Embun Set 5.jpg','images/Embun Set 6.jpg','images/Embun Set 7.jpg','images/Embun Set 8.jpg','images/Embun Set 9.jpg','images/Embun Set 10.jpeg','images/Embun Set 11.jpeg','images/Embun Set 12.jpeg'];
+const gelitaSetPhotos=['images/Gelita Set 1.jpg','images/Gelita Set 2.jpg','images/Gelita Set 3.jpg','images/Gelita Set 4.jpg','images/Gelita Set 5.jpg','images/Gelita Set 6.jpg','images/Gelita Set 7.jpg','images/Gelita Set 8.jpg','images/Gelita Set 9.jpeg','images/Gelita Set 10.jpeg','images/Gelita Set 11.jpeg'];
+const juwitaSetPhotos=['images/catalog-set-juwita.jpeg','images/Juwita Set 2.jpeg','images/Juwita Set 3.jpg','images/Juwita Set 4.jpg','images/Juwita Set 5.jpg','images/Juwita Set 6.jpg','images/Juwita Set 7.jpg','images/Juwita Set 8.jpg','images/Juwita Set 9.jpg','images/Juwita Set 10.jpg','images/Juwita Set 11.jpeg','images/Juwita Set 12.jpeg','images/Juwita Set 13.jpeg'];
 const items=[
- ...sets.map(s=>({id:'set-'+s.id,image:s.id==='gelita'?'catalog-set-gelita.jpeg':s.id==='embun'?'catalog-set-embun.jpeg':s.id==='juwita'?'catalog-set-juwita.jpeg':null,type:'Sets',name:s.name+' set',col:[s.col],p:s.p,ltd:s.ltd,d:s.d})),
- {id:'kebaya-purple',type:'Kebaya',name:'Kebaya top',col:['Purple'],p:219,d:'Black lace kebaya with violet bell sleeves. From the Embun set.'},
- {id:'kebaya-black',type:'Kebaya',name:'Kebaya top',col:['Black'],p:219,d:'Black lace kebaya with sheer bell sleeves. From the Gelita set.'},
- {id:'kebaya-red',type:'Kebaya',name:'Kebaya top',col:['Red'],p:442,d:'Ivory lace kebaya with bell sleeves, worn with the red corset in the Juwita set.'},
- {id:'corset-black',type:'Corsets',name:'Corset',col:['Black'],p:832,d:'Laced corset in black. Wear it over the kebaya or on its own.'},
- {id:'corset-red',type:'Corsets',name:'Corset',col:['Red'],p:870,d:'Laced corset in red. Wear it over the kebaya or on its own.'},
- {id:'pareo-purple',type:'Skirts',name:'Pareo skirt',col:['Purple'],p:277,d:'Draped batik pareo skirt in purple.'},
- {id:'pareo-black',type:'Skirts',name:'Pareo skirt',col:['Black'],p:277,d:'Draped batik pareo skirt in black.'},
- {id:'pareo-red',type:'Skirts',name:'Pareo skirt',col:['Red'],p:277,d:'Draped batik pareo skirt in red.'}];
+ ...sets.map(s=>({id:'set-'+s.id,image:s.id==='gelita'?'Gelita Set 1.jpg':s.id==='embun'?'Embun Set 1.jpeg':s.id==='juwita'?'catalog-set-juwita.jpeg':null,photos:s.id==='embun'?embunSetPhotos:s.id==='gelita'?gelitaSetPhotos:s.id==='juwita'?juwitaSetPhotos:placeholderPhotos(`images/catalog-set-${s.id}.jpeg`),type:'Sets',name:s.name+' Set',col:[s.col],p:s.p,ltd:s.ltd,d:s.d})),
+ {id:'kebaya-purple',type:'Kebaya',name:'Embun Kebaya',col:['Purple'],p:219,d:'Black lace kebaya with violet bell sleeves. From the Embun set.'},
+ {id:'kebaya-black',type:'Kebaya',name:'Gelita Kebaya',col:['Black'],p:219,d:'Black lace kebaya with sheer bell sleeves. From the Gelita set.'},
+ {id:'kebaya-red',type:'Kebaya',name:'Juwita Kebaya',col:['Red'],p:442,d:'Ivory lace kebaya with bell sleeves, worn with the red corset in the Juwita set.'},
+ {id:'corset-black',image:'Gelita Corset 1.jpg',type:'Corsets',name:'Gelita Corset (Hitam)',col:['Black'],p:832,photos:['images/Gelita Corset 1.jpg','images/Gelita Corset 2.jpg','images/Gelita Corset 3.jpg','images/Gelita Corset 4.jpg','images/Gelita Corset 5.jpg','images/Gelita Corset 6.jpg'],d:'Laced corset in black. Wear it over the kebaya or on its own.'},
+ {id:'corset-red',image:'Juwita Corset 1.jpg',type:'Corsets',name:'Juwita Corset (Merah)',col:['Red'],p:870,photos:['images/Juwita Corset 1.jpg','images/Juwita Corset 2.jpg','images/Juwita Corset 3.jpg','images/Juwita Corset 4.jpg','images/Juwita Corset 5.jpg','images/Juwita Corset 6.jpg','images/Juwita Corset 7.jpg'],d:'Laced corset in red. Wear it over the kebaya or on its own.'},
+ {id:'pareo-purple',image:'Pareo Embun 1.jpg',type:'Skirts',name:'Embun Pareo',col:['Purple'],p:277,photos:['images/Pareo Embun 1.jpg','images/Pareo Embun 2.jpg','images/Pareo Embun 3.jpg'],d:'Draped batik pareo skirt in purple.'},
+ {id:'pareo-black',image:'Pareo Gelita 1.jpg',type:'Skirts',name:'Gelita Pareo',col:['Black'],p:277,photos:['images/Pareo Gelita 1.jpg','images/Pareo Gelita 2.jpg','images/Pareo Gelita 3.jpg'],d:'Draped batik pareo skirt in black.'},
+ {id:'pareo-red',image:'Pareo Juwita 1.jpg',type:'Skirts',name:'Juwita Pareo',col:['Red'],p:277,photos:['images/Pareo Juwita 1.jpg','images/Pareo Juwita 2.jpg','images/Pareo Juwita 3.jpg'],d:'Draped batik pareo skirt in red.'}];
 const pics=it=>`<img src="images/${it.image||it.id+'.jpg'}" alt="${it.name}, ${it.col.join(', ')}" loading="lazy">`;
+const photos=it=>(it.photos&&it.photos.length?it.photos:[it.image||it.id+'.jpg']).map(src=>src.startsWith('images/')?src:'images/'+src);
 const cdots=it=>`<span class="dots">${it.col.map(c=>`<span class="dot" style="background:${COL[c]}"></span>`).join('')}<span class="cn">${it.col.join(', ')}</span></span>`;
 const types=['All','Sets','Kebaya','Corsets','Skirts'];let cur='All';
 const fEl=document.getElementById('filters'),grid=document.getElementById('grid');
@@ -561,8 +577,21 @@ function render(){
 }
 const dlg=document.getElementById('dlg'),sheet=document.getElementById('sheet');
 function show(it){sfx.bell(220,.08);
-  sheet.innerHTML=`<div class="ph">${pics(it)}</div><div class="body"><span class="small">${it.type==='Sets'?'Full set':it.type}${it.ltd?' · Limited edition':''}</span><h3 class="disp">${it.name}</h3>${cdots(it)}<span class="pr">${rm(it.p)}</span><span class="small" style="margin-top:-8px">50% deposit: ${dep(it.p)}</span><p style="margin:0;color:var(--soft)">${it.d}</p><p class="small" style="margin:0">Choose this piece and your size in the preorder form. See the <a class="link" href="#size" data-close>size finder</a>.</p><a class="btn" style="margin-top:8px" href="${FORM}" target="_blank" rel="noopener">Preorder this piece</a></div>`;
+  const gallery=photos(it);
+  sheet.innerHTML=`<div class="ph product-gallery" role="group" aria-label="Product photos"><div class="gallery-track">${gallery.map((src,i)=>`<img src="${src}" alt="${it.name}, ${it.col.join(', ')}${gallery.length>1?`, photo ${i+1} of ${gallery.length}`:''}" loading="${i?'lazy':'eager'}">`).join('')}</div>${gallery.length>1?`<div class="gallery-dots" aria-label="Choose a product photo">${gallery.map((_,i)=>`<button type="button" aria-label="Show photo ${i+1}" aria-current="${i===0}"></button>`).join('')}</div><div class="gallery-controls"><button type="button" class="gallery-prev" aria-label="Previous photo">‹</button><button type="button" class="gallery-next" aria-label="Next photo">›</button></div><span class="gallery-count" aria-live="polite">1 / ${gallery.length}</span>`:''}</div><div class="body"><span class="small">${it.type==='Sets'?'Full set':it.type}${it.ltd?' · Limited edition':''}</span><h3 class="disp">${it.name}</h3>${cdots(it)}<span class="pr">${rm(it.p)}</span><span class="small" style="margin-top:-8px">50% deposit: ${dep(it.p)}</span><p style="margin:0;color:var(--soft)">${it.d}</p><p class="small" style="margin:0">Choose this piece and your size in the preorder form. See the <a class="link" href="#size" data-close>size finder</a>.</p><a class="btn" style="margin-top:8px" href="${FORM}" target="_blank" rel="noopener">Preorder this piece</a></div>`;
   sheet.querySelector('[data-close]').onclick=()=>dlg.close();
+  if(gallery.length>1){
+    const track=sheet.querySelector('.gallery-track'),count=sheet.querySelector('.gallery-count'),dots=[...sheet.querySelectorAll('.gallery-dots button')];
+    let index=0,startX=null;
+    const goTo=n=>{index=(n+gallery.length)%gallery.length;track.style.transform=`translateX(-${index*100}%)`;count.textContent=`${index+1} / ${gallery.length}`;dots.forEach((dot,i)=>dot.setAttribute('aria-current',String(i===index)))};
+    sheet.querySelector('.gallery-prev').onclick=()=>goTo(index-1);
+    sheet.querySelector('.gallery-next').onclick=()=>goTo(index+1);
+    dots.forEach((dot,i)=>dot.onclick=()=>goTo(i));
+    track.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')startX=e.clientX});
+    track.addEventListener('pointerup',e=>{if(startX===null)return;const delta=e.clientX-startX;startX=null;if(Math.abs(delta)>40)goTo(index+(delta<0?1:-1))});
+    track.addEventListener('pointercancel',()=>{startX=null});
+    sheet.querySelector('.product-gallery').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')goTo(index-1);if(e.key==='ArrowRight')goTo(index+1)});
+  }
   dlg.showModal?dlg.showModal():dlg.setAttribute('open','');
 }
 document.getElementById('close').onclick=()=>dlg.close();
