@@ -566,7 +566,7 @@ const items=[
 const pics=it=>`<img src="images/${it.image||it.id+'.jpg'}" alt="${it.name}, ${it.col.join(', ')}" loading="lazy">`;
 const photos=it=>(it.photos&&it.photos.length?it.photos:[it.image||it.id+'.jpg']).map(src=>src.startsWith('images/')?src:'images/'+src);
 const cdots=it=>`<span class="dots">${it.col.map(c=>`<span class="dot" style="background:${COL[c]}"></span>`).join('')}<span class="cn">${it.col.join(', ')}</span></span>`;
-const types=['All','Sets','Kebaya','Corsets','Skirts'];let cur='All';
+const types=['All','Sets','Kebaya','Skirts','Corsets'];let cur='All';
 const fEl=document.getElementById('filters'),grid=document.getElementById('grid');
 function render(){
   fEl.innerHTML=types.map(t=>`<button aria-pressed="${t===cur}">${t}</button>`).join('');
